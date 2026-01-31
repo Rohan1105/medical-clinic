@@ -1,0 +1,98 @@
+/* Page container */
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+/* Headings */
+h1 {
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Card layout */
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Checkboxes */
+.checkbox-group {
+  display: flex;
+  gap: 55px;
+}
+
+.checkbox-group label {
+  font-weight: normal;
+}
+
+/* Button */
+.primary-btn {
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  background: #1976d2;
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #155fa0;
+}
+
+/* Terminal */
+.terminal-card {
+  background: #111;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.terminal-card h3 {
+  color: #eee;
+  margin-bottom: 10px;
+}
+
+.terminal {
+  background: #000;
+  color: #00ff00;
+  padding: 12px;
+  font-family: monospace;
+  height: 220px;
+  overflow-y: auto;
+  border-radius: 5px;
+  font-size: 13px;
+}
