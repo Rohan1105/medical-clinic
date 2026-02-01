@@ -20,7 +20,9 @@ export const pricingService = async (requestId: string) => {
 
   let basePrice = 0;
   for (const s of services) {
-    if (!SERVICE_PRICES[s]) throw new Error("INVALID_SERVICE");
+    if (!SERVICE_PRICES[s]) {
+      throw new Error("INVALID_SERVICE");
+    }
     basePrice += SERVICE_PRICES[s];
   }
 
@@ -36,7 +38,7 @@ export const pricingService = async (requestId: string) => {
       await dynamoDb.update({
         TableName: TABLE,
         Key: { requestId },
-        UpdateExpression: "SET #s=:f, errorReason=:e",
+        UpdateExpression: "SET #s = :f, errorReason = :e",
         ExpressionAttributeNames: { "#s": "status" },
         ExpressionAttributeValues: {
           ":f": "FAILED",
@@ -57,11 +59,11 @@ export const pricingService = async (requestId: string) => {
     TableName: TABLE,
     Key: { requestId },
     UpdateExpression: `
-      SET basePrice=:b,
-          finalPrice=:f,
-          discountsApplied=list_append(if_not_exists(discountsApplied,:e),:d),
-          stepsCompleted=list_append(if_not_exists(stepsCompleted,:e),:s),
-          quotaConsumed=:q
+      SET basePrice = :b,
+          finalPrice = :f,
+          discountsApplied = list_append(if_not_exists(discountsApplied, :e), :d),
+          stepsCompleted = list_append(if_not_exists(stepsCompleted, :e), :s),
+          quotaConsumed = :q
     `,
     ExpressionAttributeValues: {
       ":b": basePrice,
@@ -74,6 +76,15 @@ export const pricingService = async (requestId: string) => {
   }).promise();
 
   log(requestId, "PRICING", "Pricing completed");
+
+  if (payload.name === "SimulatedFailure") {
+    log(
+      requestId,
+      "PRICING",
+      "Simulated downstream failure after quota commit"
+    );
+    throw new Error("DOWNSTREAM_SERVICE_FAILED");
+  }
 
   await holidayService(requestId);
 };

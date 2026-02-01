@@ -1,19 +1,19 @@
 import {
+  withHttpTransferCache
+} from "./chunk-RBZP3YPX.js";
+import {
   CommonModule,
   DomAdapter,
   getDOM,
   setRootDomAdapter
-} from "./chunk-SCQHLXFS.js";
-import {
-  withHttpTransferCache
-} from "./chunk-VCDOSR6K.js";
+} from "./chunk-Q54ODLKT.js";
 import {
   DOCUMENT,
   PLATFORM_BROWSER_ID,
   XhrFactory,
   isPlatformServer,
   parseCookieValue
-} from "./chunk-ILSQMM5U.js";
+} from "./chunk-K4VHLWUJ.js";
 import {
   APP_ID,
   ApplicationModule,
@@ -2014,4 +2014,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-K2FNKLYC.js.map
+//# sourceMappingURL=chunk-SXOAP76R.js.map
